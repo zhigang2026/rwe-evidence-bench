@@ -1,0 +1,68 @@
+{
+  "documents": [
+    {
+      "id": "synthetic-registry",
+      "segments": [
+        {"id": "p1", "text": "本示例采用回顾性队列设计，使用合成登记数据。"},
+        {"id": "p2", "text": "质量核查包括重复记录核对和日期一致性检查。"}
+      ]
+    },
+    {
+      "id": "synthetic-checklist",
+      "segments": [
+        {"id": "p1", "text": "本文用于演示数据质量核查。演示输入为合成理赔数据。"},
+        {"id": "p2", "text": "质量核查包括缺失字段计数。"}
+      ]
+    }
+  ],
+  "gold": [
+    {"doc_id":"synthetic-registry","field":"study_design","accepted_values":["回顾性队列设计","回顾性队列"],"evidence":{"segment_id":"p1","quote":"回顾性队列设计"}},
+    {"doc_id":"synthetic-registry","field":"data_source","accepted_values":["合成登记数据"],"evidence":{"segment_id":"p1","quote":"使用合成登记数据"}},
+    {"doc_id":"synthetic-registry","field":"quality_check","accepted_values":["重复记录核对和日期一致性检查"],"evidence":{"segment_id":"p2","quote":"重复记录核对和日期一致性检查"}},
+    {"doc_id":"synthetic-checklist","field":"study_design","accepted_values":[],"evidence":null},
+    {"doc_id":"synthetic-checklist","field":"data_source","accepted_values":["合成理赔数据"],"evidence":{"segment_id":"p1","quote":"演示输入为合成理赔数据"}},
+    {"doc_id":"synthetic-checklist","field":"quality_check","accepted_values":["缺失字段计数"],"evidence":{"segment_id":"p2","quote":"缺失字段计数"}}
+  ],
+  "runs": [
+    {
+      "method":"synthetic-manual",
+      "fixture":true,
+      "predictions":[
+        {"doc_id":"synthetic-registry","field":"study_design","value":"回顾性队列","evidence":{"segment_id":"p1","quote":"回顾性队列设计"},"human_support":true},
+        {"doc_id":"synthetic-registry","field":"data_source","value":"合成登记数据","evidence":{"segment_id":"p1","quote":"合成登记数据"},"human_support":true},
+        {"doc_id":"synthetic-registry","field":"quality_check","value":"重复记录核对和日期一致性检查","evidence":{"segment_id":"p2","quote":"重复记录核对和日期一致性检查"},"human_support":true},
+        {"doc_id":"synthetic-checklist","field":"data_source","value":"合成理赔数据","evidence":{"segment_id":"p1","quote":"合成理赔数据"},"human_support":true},
+        {"doc_id":"synthetic-checklist","field":"quality_check","value":"缺失字段计数","evidence":{"segment_id":"p2","quote":"缺失字段计数"},"human_support":true}
+      ],
+      "review_seconds_by_doc":{"synthetic-registry":40,"synthetic-checklist":30}
+    },
+    {
+      "method":"synthetic-direct",
+      "fixture":true,
+      "predictions":[
+        {"doc_id":"synthetic-registry","field":"study_design","value":"前瞻性队列","evidence":{"segment_id":"p1","quote":"前瞻性队列"},"human_support":false},
+        {"doc_id":"synthetic-registry","field":"data_source","value":"合成登记数据","evidence":{"segment_id":"p1","quote":"合成登记数据"},"human_support":true},
+        {"doc_id":"synthetic-registry","field":"quality_check","value":null},
+        {"doc_id":"synthetic-checklist","field":"study_design","value":"病例对照","evidence":{"segment_id":"p1","quote":"本文用于演示数据质量核查"},"human_support":false},
+        {"doc_id":"synthetic-checklist","field":"data_source","value":"合成理赔数据","evidence":{"segment_id":"p1","quote":"合成理赔数据"},"human_support":true},
+        {"doc_id":"synthetic-checklist","field":"quality_check","value":"缺失字段计数","evidence":{"segment_id":"p2","quote":"缺失字段计数"},"human_support":true}
+      ],
+      "review_seconds_by_doc":{"synthetic-registry":24,"synthetic-checklist":18},
+      "usage_by_doc":{"synthetic-registry":{"prompt_tokens":150,"completion_tokens":80},"synthetic-checklist":{"prompt_tokens":140,"completion_tokens":78}}
+    },
+    {
+      "method":"synthetic-trace",
+      "fixture":true,
+      "predictions":[
+        {"doc_id":"synthetic-registry","field":"study_design","value":"回顾性队列设计","evidence":{"segment_id":"p1","quote":"回顾性队列设计"},"human_support":true},
+        {"doc_id":"synthetic-registry","field":"data_source","value":"合成登记数据","evidence":{"segment_id":"p1","quote":"合成登记数据"},"human_support":true},
+        {"doc_id":"synthetic-registry","field":"quality_check","value":"重复记录核对和日期一致性检查","evidence":{"segment_id":"p2","quote":"重复记录核对和日期一致性检查"},"human_support":true},
+        {"doc_id":"synthetic-checklist","field":"study_design","value":null},
+        {"doc_id":"synthetic-checklist","field":"data_source","value":"合成理赔数据","evidence":{"segment_id":"p1","quote":"合成理赔数据"},"human_support":true},
+        {"doc_id":"synthetic-checklist","field":"quality_check","value":"缺失字段计数","evidence":{"segment_id":"p2","quote":"缺失字段计数"},"human_support":true}
+      ],
+      "review_seconds_by_doc":{"synthetic-registry":14,"synthetic-checklist":12},
+      "usage_by_doc":{"synthetic-registry":{"prompt_tokens":370,"completion_tokens":163},"synthetic-checklist":{"prompt_tokens":348,"completion_tokens":156}}
+    }
+  ]
+}
